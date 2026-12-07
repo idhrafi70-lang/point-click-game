@@ -85,7 +85,7 @@ export const LINES = {
     { who: 'Mira', text: 'Sparks, but nothing to catch. The lamp needs oil first.' },
   ],
   logbook: [
-    { who: 'Logbook', text: '\u201cOctober 12th: lamp dark, storm rising. Oil, then fire, then the key. The gull takes his fee in fish.\u201d \u2014 Grandad\u2019s handwriting.' },
+    { who: 'Logbook', text: '\u201cOctober 12th: lamp dark, storm rising. The key is the gull\u2019s \u2014 he takes his fee in fish. Oil, then fire, and the light is back.\u201d \u2014 Grandad\u2019s handwriting.' },
   ],
   windowStorm: [
     { who: 'Mira', text: 'Rain lashes the glass. Somewhere out there the Meridian is running blind.' },
@@ -106,6 +106,71 @@ export const LINES = {
     { who: 'Mira', text: 'The light is back! Gull Rock burns bright again \u2014 and the Meridian is safe!' },
   ],
 };
+
+/** Every wrong combination answers in the story's own logic, so trying things
+ * teaches the puzzle instead of just saying no. Key: "<item>:<hotspot>". */
+const WRONG_USE = {
+  'oil:gull': [
+    { who: 'Captain Beak', text: 'CAW! I\u2019m a gull, not a lantern! Keep your oil away from my feathers!' },
+    { who: 'Mira', text: 'Fair point. The oil is for the lamp.' },
+  ],
+  'flint:gull': [
+    { who: 'Mira', text: 'Sparks near a gull\u2019s feathers? No. The flint is for the lamp.' },
+  ],
+  'fish:boat': [
+    { who: 'Mira', text: 'The rowboat doesn\u2019t need a fish. The gull does.' },
+  ],
+  'fish:ship': [
+    { who: 'Mira', text: 'The Meridian is miles out \u2014 the fish won\u2019t reach her. The gull is right here.' },
+  ],
+  'fish:lightDoor': [
+    { who: 'Mira', text: 'The door isn\u2019t hungry. The gull is.' },
+  ],
+  'fish:pool': [
+    { who: 'Mira', text: 'He\u2019s already caught. Throwing him back won\u2019t help the gull \u2014 or the Meridian.' },
+  ],
+  'fish:cupboard': [
+    { who: 'Mira', text: 'Fish in the cupboard? Grandad would haunt me. The fish belongs with the gull.' },
+  ],
+  'fish:drawer': [
+    { who: 'Mira', text: 'A fish in the drawer would stink for a month. The gull is waiting.' },
+  ],
+  'oil:lightDoor': [
+    { who: 'Mira', text: 'Oil won\u2019t open a locked door. The brass key will.' },
+  ],
+  'flint:lightDoor': [
+    { who: 'Mira', text: 'I can\u2019t pick a lock with a flint. The brass key opens this door.' },
+  ],
+  'oil:pool': [
+    { who: 'Mira', text: 'Oil in the rock pool would poison it. The fish is what matters here.' },
+  ],
+  'flint:pool': [
+    { who: 'Mira', text: 'Nothing in the pool needs a spark. The fish is what matters here.' },
+  ],
+  'key:gull': [
+    { who: 'Mira', text: 'He already gave me the key. No need to hand it back, CAW.' },
+  ],
+  'key:pool': [
+    { who: 'Mira', text: 'Drop the key in the pool? Never. The gull worked hard enough for that fish.' },
+  ],
+  'oil:window': [
+    { who: 'Mira', text: 'Oil on the window would only smear the glass. The lamp needs it.' },
+  ],
+  'flint:window': [
+    { who: 'Mira', text: 'Sparks against the glass won\u2019t help. The lamp needs the spark.' },
+  ],
+  'oil:logbook': [
+    { who: 'Mira', text: 'The logbook is paper, not a wick. The lamp needs the oil.' },
+  ],
+  'flint:logbook': [
+    { who: 'Mira', text: 'Grandad\u2019s logbook is not kindling. The lamp needs the spark.' },
+  ],
+};
+
+/** The story's answer to using `item` on `hotspot`, or the plain refusal. */
+export function wrongUseFor(item, hotspot) {
+  return WRONG_USE[`${item}:${hotspot}`] ?? LINES.wrongUse;
+}
 
 /** The current objective line, worked out from what Mira has already done. */
 export function objectiveFor(flags) {

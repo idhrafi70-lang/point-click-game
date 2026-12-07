@@ -6,7 +6,7 @@
 // ?shot=cover|interior|lamp|win stages a fixed scene for a screenshot instead of
 // running the loop, paints it twice and sets window.__shotReady.
 import { FIELD } from './config.js';
-import { INTRO, LINES } from './story.js';
+import { INTRO, LINES, wrongUseFor } from './story.js';
 import { advanceDialogue, createState, dialogueShowing, giveItem, hasItem, say, takeItem } from './state.js';
 import { startWalk, updateWalk } from './walk.js';
 import { classifyClick, toLogical, updateHover } from './input.js';
@@ -59,7 +59,7 @@ function useHotspot(hs) {
     if (id === 'lamp' && useItem === 'oil') return oilLamp();
     if (id === 'lamp' && useItem === 'flint') return strikeLamp();
     if (id === 'lightDoor' && useItem === 'key') return unlockDoor();
-    say(state, LINES.wrongUse);
+    say(state, wrongUseFor(useItem, id));
     return;
   }
 
